@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Valorant 每日商店 · Cookie 提取助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div class="app">
+      <!-- 顶部命令条 -->
+      <header class="head">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">V</span>
+          <div class="brand__text">
+            <span class="eyebrow">VALORANT DAILY STORE</span>
+            <h1 class="title">Cookie 提取助手</h1>
+          </div>
+        </div>
+        <button id="btn-refresh" class="btn btn--ghost btn--sm" type="button" title="重新读取浏览器 Cookie">
+          刷新
+        </button>
+      </header>
+
+      <!-- 状态面板 -->
+      <section class="card" aria-live="polite">
+        <div class="card__top">
+          <span class="label">RIOT SESSION</span>
+          <span id="status-pill" class="pill pill--muted">检测中…</span>
+        </div>
+
+        <p id="status-desc" class="desc">正在读取 auth.riotgames.com 的登录态…</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric__k">asid</span>
+            <span id="val-asid" class="metric__v">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric__k">ssid</span>
+            <span id="val-ssid" class="metric__v">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric__k">clid / 总数</span>
+            <span id="val-meta" class="metric__v">—</span>
+          </div>
+        </div>
+
+        <div id="expiry-row" class="expiry" hidden>
+          <span class="expiry__k">ssid 有效期</span>
+          <span id="val-expiry" class="expiry__v num">—</span>
+        </div>
+      </section>
+
+      <!-- 提示条 -->
+      <div id="toast" class="toast" role="status" hidden></div>
+
+      <!-- 核心动作 -->
+      <section class="actions">
+        <button id="btn-copy" class="btn btn--accent btn--block" type="button" disabled>
+          复制完整 Cookie（asid + ssid）
+        </button>
+
+        <div class="actions__row">
+          <button id="btn-fill" class="btn btn--block" type="button" disabled>
+            一键填入当前页
+          </button>
+          <button id="btn-riot-login" class="btn btn--block" type="button">
+            打开 Riot 登录页
+          </button>
+        </div>
+
+        <button id="btn-copy-token-url" class="btn btn--ghost btn--block btn--sm" type="button" hidden>
+          备用：复制当前已打开的跳转链接（#access_token）
+        </button>
+      </section>
+
+      <!-- 预览区（默认脱敏） -->
+      <section id="preview-box" class="card card--compact" hidden>
+        <div class="card__top">
+          <span class="label">COOKIE 预览</span>
+          <button id="btn-toggle-raw" class="link-btn" type="button">显示原文</button>
+        </div>
+        <textarea id="cookie-preview" class="codebox num" readonly spellcheck="false"></textarea>
+      </section>
+
+      <!-- 快捷打开我的商店 -->
+      <section class="card card--compact">
+        <div class="card__top">
+          <span class="label">我的每日商店网址（可选）</span>
+        </div>
+        <div class="url-row">
+          <input
+            id="store-url"
+            class="input num"
+            type="text"
+            placeholder="例如 https://vl.example.com 或 127.0.0.1:8765"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button id="btn-open-store" class="btn btn--sm" type="button">打开</button>
+        </div>
+      </section>
+
+      <!-- 底部工具 -->
+      <footer class="foot">
+        <button id="btn-clear-riot" class="link-btn link-btn--danger" type="button">
+          清除 Riot 登录态（换号用）
+        </button>
+        <span class="foot__note">仅本地读取 · 不上传任何数据</span>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

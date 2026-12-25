@@ -1,0 +1,303 @@
+/* ============================================================================
+   base.css — 重置 / 排版基础 / 焦点 / 氛围层 / 降级动效
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--c-bg-deep);
+  color: var(--c-text);
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  /* 中文长段落交给系统黑体渲染，避免窄体拉丁字破坏阅读节奏 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--c-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) ease-out;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
+}
+
+s {
+  text-decoration-thickness: 1px;
+}
+
+/* 数字统一等宽，列对齐不跳动 */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.cn {
+  font-family: var(--font-cn);
+}
+
+/* ------------------------------- 焦点 ------------------------------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------ 滚动条 ------------------------------ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-surface-3);
+  border: 2px solid var(--c-bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4053;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+/* ============================================================================
+   氛围层 —— 渐变网格 + 战术网格线 + 颗粒 + 扫描线
+   固定定位、不参与交互，只负责把「纯色平铺」变成有空间感的场景。
+   ============================================================================ */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+}
+
+/* 渐变网格：左上红雾 + 右上冷蓝 + 底部沉降 */
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58rem 34rem at 8% -12%, rgba(255, 70, 85, 0.17), transparent 62%),
+    radial-gradient(48rem 32rem at 102% -4%, rgba(74, 124, 178, 0.16), transparent 58%),
+    radial-gradient(70rem 40rem at 50% 118%, rgba(255, 70, 85, 0.07), transparent 60%),
+    linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-deep) 100%);
+}
+
+/* 战术网格线：24px 细格 + 120px 粗格 */
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background-image:
+    linear-gradient(to right, rgba(236, 232, 225, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 225, 0.042) 1px, transparent 1px),
+    linear-gradient(to right, rgba(236, 232, 225, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 225, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  mask-image: radial-gradient(140% 120% at 50% 0%, #000 34%, transparent 92%);
+}
+
+/* 颗粒 + 扫描线 */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.34) 0px,
+    rgba(0, 0, 0, 0.34) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ============================================================================
+   版心
+   ============================================================================ */
+.shell {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--sp-8);
+}
+
+/* ============================================================================
+   小标签 —— 全站复用的「战术铭牌」
+   ============================================================================ */
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+
+.tagline::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--c-accent);
+  flex: none;
+}
+
+/* ============================================================================
+   入场序列 —— 一次编排好的错峰揭示（3–6 组，组间 60–120ms）
+   ============================================================================ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.rise {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+/* ============================================================================
+   降级动效：reduce 下全部关闭
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

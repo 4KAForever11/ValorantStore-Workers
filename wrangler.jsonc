@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "valorant-daily-store",
+  "main": "index.js",
+  "compatibility_date": "2026-12-25",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  // 每日 UTC 01:00 = 北京时间 09:00 自动刷新商店并推送心愿皮肤提醒
+  "triggers": {
+    "crons": ["0 1 * * *"]
+  },
+  // 部署前请先执行 `npx wrangler kv namespace create STORE_KV` 并将生成的 id 填入下方
+  "kv_namespaces": [
+    {
+      "binding": "STORE_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+  // 公网访问账号密码与加密密钥请通过 Wrangler Secrets 设置，切勿写死在配置文件中：
+  //   npx wrangler secret put AUTH_USERNAME
+  //   npx wrangler secret put AUTH_PASSWORD
+  //   npx wrangler secret put AUTH_SECRET
+  //   npx wrangler secret put ENCRYPTION_KEY
+}

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Build frontend & single-file Worker index.js
+        run: npm run build
+
+      - name: Syntax-check browser extension scripts
+        run: |
+          node --check extension/core.js
+          node --check extension/background.js
+          node --check extension/popup.js
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Verify Wrangler bundle (dry-run)
+        run: npx --yes wrangler deploy --dry-run --outdir=.wrangler/dryrun

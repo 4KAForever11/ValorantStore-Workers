@@ -1,0 +1,6 @@
+/* 样式入口 —— 分层汇入。
+   令牌层（颜色/字阶/间距/动效）→ 基础层（重置/焦点/氛围/降级）→ 组件层。
+   改动设计请优先在 tokens.css 里调令牌，而非在组件里写死数值。 */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components.css";

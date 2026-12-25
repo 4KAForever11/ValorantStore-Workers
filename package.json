@@ -1,0 +1,22 @@
+{
+  "name": "valorantstore-workers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Self-hosted Valorant Daily Store running on Cloudflare Workers (single-file deployment, KV AES-256-GCM vault, public password gate, Cron wishlist WeChat alerts, and Chrome/Edge Cookie extractor extension).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/4KAForever11/ValorantStore-Workers.git"
+  },
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:worker": "node scripts/build.mjs",
+    "build:icons": "node scripts/gen-extension-icons.mjs",
+    "build": "npm run build:frontend && npm run build:worker",
+    "test": "node --test worker/tests/worker.test.mjs worker/tests/extension.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}
