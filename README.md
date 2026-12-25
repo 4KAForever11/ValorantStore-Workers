@@ -1,6 +1,7 @@
 # ValorantStore-Workers · 瓦罗兰特每日商店（Cloudflare Workers 版 + 浏览器提取插件）
 
 [![CI](https://github.com/4KAForever11/ValorantStore-Workers/actions/workflows/ci.yml/badge.svg)](https://github.com/4KAForever11/ValorantStore-Workers/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/4KAForever11/ValorantStore-Workers?color=ff4655)](https://github.com/4KAForever11/ValorantStore-Workers/releases)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Browser Extension](https://img.shields.io/badge/Extension-Chrome%20%26%20Edge%20MV3-4285F4?logo=googlechrome&logoColor=white)](./extension)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -8,8 +9,21 @@
 将 **瓦罗兰特（Valorant / 国际服）每日商店** 部署到你自己的 **Cloudflare Workers** 免费节点上：手机、平板、电脑随时打开网页即可查看今日商店、夜市与捆绑包，无需本地电脑常开，也无需每次重复输入 Riot 账号密码。
 
 仓库内同时包含：
-1. **单文件可直接复制部署的 [`index.js`](./index.js)**：已将完整战术工业 HUD 前端（React + 自托管字体）与后端打包为单一 ES Module 文件，**无需本地配置命令行**，直接粘贴进 Cloudflare 网页控制台即可上线。
+1. **单文件可直接复制部署的 [`index.js`](./index.js)**：已将完整战术工业 HUD 前端（React + 自托管字体）与后端打包为单一 ES Module 文件，**无需本地配置命令行**，直接粘贴进 Cloudflare 网页控制台即可上线（或直接在 [Releases](https://github.com/4KAForever11/ValorantStore-Workers/releases) 下载一键懒人包）。
 2. **配套浏览器插件 [`extension/`](./extension)**：**Edge / Chrome 通用（Manifest V3）**，免开 `F12` 一键提取 `auth.riotgames.com` 下的 `HttpOnly` 完整会话 Cookie（`asid` + `ssid`）并一键填入商店网页。
+
+---
+
+## 界面预览
+
+### 01 · 每日商店 & 战术 HUD 顶栏（倒计时 / VP & RP 余额 / 一键许愿）
+![每日商店界面预览](./docs/screenshots/daily-store.jpg)
+
+### 02 · 夜市（Night Market 限时折扣）
+![夜市界面预览](./docs/screenshots/night-market.jpg)
+
+### 03 · 精选捆绑包（Featured Bundle）
+![精选捆绑包界面预览](./docs/screenshots/featured-bundle.jpg)
 
 ---
 
