@@ -78,7 +78,7 @@ flowchart LR
 
 3. （国内访问建议）在 **Domains & Routes（域和路由）** 中为 Worker 绑定一个你托管在 Cloudflare 的**自定义域名**，手机和电脑直连更稳定。
 
-### 第 4 步：开启每日自动刷新与微信心愿提醒（可选，推荐）
+### 第 4 步：开启每日自动刷新与Server酱提醒（可选，推荐）
 1. 进入该 Worker 的 **Settings → Triggers（触发器）→ Cron Triggers → Add Cron Trigger**。
 2. Cron 表达式填入：**`0 1 * * *`**（代表每天 `01:00 UTC` = **北京时间 `09:00`** 自动拉取所有已存账号的商店并检查心愿列表）。
 3. 登录你的商店网页 → **设置 → Server 酱提醒**，填入从 [Server 酱](https://sct.ftqq.com/) 获取的 `SendKey` 并点「发送测试消息」即可。
